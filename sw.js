@@ -2,13 +2,18 @@
    منصة الورش التأسيسية — Service Worker (العمل بدون إنترنت)
    غيّر VERSION مع كل نشر عشان الملفات الجديدة تتحمّل والكاش القديم يتمسح.
    ========================================================================== */
-var VERSION = 'ws-2026-12-10-v1';
+var VERSION = 'ws-2026-12-10-v2';
 var CACHE = 'workshops-' + VERSION;
 
 var PRECACHE = [
   './',
   './index.html',
   './style.css',
+  './content1.js',
+  './content2.js',
+  './content3.js',
+  './content4.js',
+  './content5.js',
   './data.js',
   './app.js'
 ];
