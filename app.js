@@ -198,6 +198,8 @@
     var at = h.indexOf('@');
     if (at !== -1) { anchor = h.slice(at + 1); h = h.slice(0, at); }
     var parts = h.split('/');
+    var m = /^lesson(\d+)$/.exec(parts[0]);
+    if (m) return { route: 'lesson', param: m[1], anchor: anchor };
     var route = ROUTES.indexOf(parts[0]) !== -1 ? parts[0] : 'home';
     return { route: route, param: parts[1] || null, anchor: anchor };
   }
