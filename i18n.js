@@ -228,7 +228,10 @@
       var nodes = [];
       for (var i = 0; i < muts.length; i++) {
         var added = muts[i].addedNodes;
-        for (var j = 0; j < added.length; j++) if (added[j].nodeType === 1) nodes.push(added[j]);
+        for (var j = 0; j < added.length; j++) {
+          if (added[j].nodeType === 1) nodes.push(added[j]);
+          else if (added[j].nodeType === 3 && added[j].parentElement) nodes.push(added[j].parentElement);
+        }
       }
       if (!nodes.length) return;
       clearTimeout(timer);
@@ -313,7 +316,8 @@
       'html[dir="ltr"] .lesson-nav a.next{text-align:right;align-items:flex-end}',
       'html[dir="ltr"] .lesson-nav a.prev{text-align:left;align-items:flex-start}',
       /* عربي متبقي جوه عناصر مائلة */
-      'html[dir="ltr"] .steps div{text-align:left}'
+      'html[dir="ltr"] .steps div{text-align:left}',
+      'body.lang-en .nav-link .n{margin-inline-end:.45em}'
     ].join('\n');
   }
 
