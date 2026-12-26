@@ -79,6 +79,12 @@
 
   function lookup(s) {
     if (!s) return null;
+    var m1 = s.match(/^ابدأ الدرس\s*(\d+)?\s*—\s*(.+)$/);
+    if (m1) return 'Start lesson ' + (m1[1] || '') + ' — ' + ((DICT && DICT[m1[2]]) || m1[2]);
+    var m2 = s.match(/^كمّل من الدرس\s*(\d+)\s*—\s*(.+)$/);
+    if (m2) return 'Continue from lesson ' + m2[1] + ' — ' + ((DICT && DICT[m2[2]]) || m2[2]);
+    var sc = s.match(/^من\s*(\d+)\s*·\s*جاوبت\s*(\d+)\s*من\s*(\d+)$/);
+    if (sc) return 'You answered ' + sc[2] + ' of ' + sc[1];
     var plain = normDigits(s);
     if (DICT) {
       if (Object.prototype.hasOwnProperty.call(DICT, s)) return DICT[s];
